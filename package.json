@@ -35,15 +35,51 @@
       ]
     },
     "commands": [
-      { "command": "opencodeObservatory.open", "title": "Open Observatory", "category": "OpenCode" },
-      { "command": "opencodeObservatory.connect", "title": "Connect", "category": "OpenCode" },
-      { "command": "opencodeObservatory.disconnect", "title": "Disconnect", "category": "OpenCode" },
-      { "command": "opencodeObservatory.reconnect", "title": "Reconnect", "category": "OpenCode" },
-      { "command": "opencodeObservatory.refresh", "title": "Refresh Session", "category": "OpenCode" },
-      { "command": "opencodeObservatory.selectSession", "title": "Select Session", "category": "OpenCode" },
-      { "command": "opencodeObservatory.abortSession", "title": "Abort Session", "category": "OpenCode" },
-      { "command": "opencodeObservatory.openDiff", "title": "Open Current Diff", "category": "OpenCode" },
-      { "command": "opencodeObservatory.clearTimeline", "title": "Clear Timeline", "category": "OpenCode" }
+      {
+        "command": "opencodeObservatory.open",
+        "title": "Open Observatory",
+        "category": "OpenCode"
+      },
+      {
+        "command": "opencodeObservatory.connect",
+        "title": "Connect",
+        "category": "OpenCode"
+      },
+      {
+        "command": "opencodeObservatory.disconnect",
+        "title": "Disconnect",
+        "category": "OpenCode"
+      },
+      {
+        "command": "opencodeObservatory.reconnect",
+        "title": "Reconnect",
+        "category": "OpenCode"
+      },
+      {
+        "command": "opencodeObservatory.refresh",
+        "title": "Refresh Session",
+        "category": "OpenCode"
+      },
+      {
+        "command": "opencodeObservatory.selectSession",
+        "title": "Select Session",
+        "category": "OpenCode"
+      },
+      {
+        "command": "opencodeObservatory.abortSession",
+        "title": "Abort Session",
+        "category": "OpenCode"
+      },
+      {
+        "command": "opencodeObservatory.openDiff",
+        "title": "Open Current Diff",
+        "category": "OpenCode"
+      },
+      {
+        "command": "opencodeObservatory.clearTimeline",
+        "title": "Clear Timeline",
+        "category": "OpenCode"
+      }
     ],
     "configuration": {
       "title": "OpenCode Agent Observatory",
@@ -104,5 +140,9 @@
   },
   "dependencies": {
     "@opencode-ai/sdk": "^1.18.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/johncoffee715/extens-o-VS-Code-OpenCode-Agent-Observatory-.git"
   }
 }

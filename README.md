@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/logo.svg" width="200" alt="OpenCode Agent Observatory Logo"/>
-</p>
-
 <h1 align="center">OpenCode Agent Observatory</h1>
 
 <p align="center">
