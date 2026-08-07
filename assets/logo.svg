@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2d2d2d"/>
+      <stop offset="100%" style="stop-color:#1a1a1a"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="512" height="512" rx="80" fill="url(#bg)"/>
+  <!-- Robot head outline -->
+  <path d="M156 380 L156 200 Q156 140 216 140 L296 140 Q356 140 356 200 L356 380 Q356 420 316 420 L196 420 Q156 420 156 380 Z" 
+        fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Eyes / Code brackets -->
+  <path d="M210 240 L180 270 L210 300" fill="none" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M302 240 L332 270 L302 300" fill="none" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Green status dot -->
+  <circle cx="256" cy="270" r="16" fill="#4ade80"/>
+  <!-- Telescope -->
+  <line x1="340" y1="180" x2="380" y2="120" stroke="white" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="390" cy="108" r="22" fill="none" stroke="white" stroke-width="8"/>
+  <circle cx="390" cy="108" r="8" fill="white"/>
+  <!-- Antenna -->
+  <line x1="256" y1="140" x2="256" y2="90" stroke="white" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="256" cy="80" r="10" fill="white"/>
+  <!-- Chest bars -->
+  <rect x="220" y="340" width="12" height="40" rx="4" fill="white"/>
+  <rect x="240" y="330" width="12" height="50" rx="4" fill="white"/>
+  <rect x="260" y="345" width="12" height="35" rx="4" fill="white"/>
+  <rect x="280" y="335" width="12" height="45" rx="4" fill="white"/>
+</svg>
