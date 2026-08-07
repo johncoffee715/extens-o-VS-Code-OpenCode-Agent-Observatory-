@@ -2,6 +2,7 @@
 import type { StateStore } from "../state/StateStore"
 import type { SessionState, ToolExecution, TodoItem, PermissionRequest, NormalizedAgentEvent } from "../events/EventTypes"
 import { normalizeEvent } from "../events/EventNormalizer"
+import { EventBatcher } from "../events/EventBatcher"
 import { redactSecrets } from "../security/Redactor"
 
 interface OpencodeClient {
@@ -17,6 +18,7 @@ export class OpenCodeConnection {
   private eventSource: any = null
   private store: StateStore
   private logFn: (msg: string) => void
+  private batcher: EventBatcher
   private reconnectTimer: any = null
   private reconnectDelay = 1000
   private maxReconnectDelay = 30000
@@ -34,6 +36,10 @@ export class OpenCodeConnection {
     const cfg = getConfig()
     this.url = cfg.url
     this.debug = cfg.debug
+    this.batcher = new EventBatcher((events) => {
+      this.store.addEventsBatch(events)
+      for (const ev of events) this.handleEvent(ev)
+    })
   }
 
   get isConnected(): boolean {
@@ -63,15 +69,15 @@ export class OpenCodeConnection {
       this.startSSE()
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err)
-      this.store.setConnection("ERROR" as any)
-      this.store.setError(msg)
       this.log(`Connection failed: ${redactSecrets(msg)}`)
+      if (this.store.getState().connection !== "CONNECTED") {
+        this.store.setConnection("RECONNECTING" as any)
+      }
       this.scheduleReconnect()
     }
   }
 
   disconnect(): void {
-    this.disposed = true
     if (this.reconnectTimer) {
       clearTimeout(this.reconnectTimer)
       this.reconnectTimer = null
@@ -129,8 +135,7 @@ export class OpenCodeConnection {
         const raw = JSON.parse(ev.data)
         const normalized = normalizeEvent(raw, this.store.getState().activeSessionId)
         if (normalized) {
-          this.store.addEvent(normalized)
-          this.handleEvent(normalized)
+          this.batcher.push(normalized)
           if (this.debug) this.log(`[SSE] ${normalized.type}: ${normalized.title}`)
         }
       } catch { /* parse error */ }
@@ -201,5 +206,9 @@ export class OpenCodeConnection {
   }
 
   private log(msg: string): void { this.logFn(`[Observatory] ${msg}`) }
-  dispose(): void { this.disconnect() }
+  dispose(): void {
+    this.disposed = true
+    this.batcher.dispose()
+    this.disconnect()
+  }
 }

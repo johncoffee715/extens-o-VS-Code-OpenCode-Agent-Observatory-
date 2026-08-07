@@ -1,4 +1,4 @@
-const SECRET_PATTERNS = [
+const SECRET_PATTERNS: RegExp[] = [
   /(?:api[_-]?key|apikey)\s*[=:]\s*['"]?([^\s'"<>]{8,})/gi,
   /(?:bearer|token)\s+[A-Za-z0-9\-._~+/]+=*/gi,
   /(?:password|passwd|pwd)\s*[=:]\s*['"]?([^\s'"<>]{4,})/gi,
@@ -9,13 +9,23 @@ const SECRET_PATTERNS = [
   /(?:xoxb-[a-zA-Z0-9\-]+)/g,
 ]
 
+const KEY_PATTERN = /key|secret|token|password|credential/i
 const REDACTED = "[REDACTED]"
 
+let redactCache = new Map<string, string>()
+const CACHE_MAX = 500
+
 export function redactSecrets(text: string): string {
+  if (text.length > 10000) return text
+  const cached = redactCache.get(text)
+  if (cached !== undefined) return cached
   let result = text
   for (const pattern of SECRET_PATTERNS) {
+    pattern.lastIndex = 0
     result = result.replace(pattern, REDACTED)
   }
+  if (redactCache.size > CACHE_MAX) redactCache.clear()
+  redactCache.set(text, result)
   return result
 }
 
@@ -25,7 +35,7 @@ export function redactObject(obj: unknown): unknown {
   if (obj && typeof obj === "object") {
     const result: Record<string, unknown> = {}
     for (const [key, value] of Object.entries(obj)) {
-      if (/key|secret|token|password|credential/i.test(key) && typeof value === "string") {
+      if (KEY_PATTERN.test(key) && typeof value === "string") {
         result[key] = REDACTED
       } else {
         result[key] = redactObject(value)
@@ -34,4 +44,8 @@ export function redactObject(obj: unknown): unknown {
     return result
   }
   return obj
+}
+
+export function clearRedactCache(): void {
+  redactCache.clear()
 }

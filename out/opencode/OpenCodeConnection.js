@@ -2,12 +2,14 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.OpenCodeConnection = void 0;
 const EventNormalizer_1 = require("../events/EventNormalizer");
+const EventBatcher_1 = require("../events/EventBatcher");
 const Redactor_1 = require("../security/Redactor");
 class OpenCodeConnection {
     client = null;
     eventSource = null;
     store;
     logFn;
+    batcher;
     reconnectTimer = null;
     reconnectDelay = 1000;
     maxReconnectDelay = 30000;
@@ -20,6 +22,11 @@ class OpenCodeConnection {
         const cfg = getConfig();
         this.url = cfg.url;
         this.debug = cfg.debug;
+        this.batcher = new EventBatcher_1.EventBatcher((events) => {
+            this.store.addEventsBatch(events);
+            for (const ev of events)
+                this.handleEvent(ev);
+        });
     }
     get isConnected() {
         return this.store.getState().connection === "CONNECTED";
@@ -47,14 +54,14 @@ class OpenCodeConnection {
         }
         catch (err) {
             const msg = err instanceof Error ? err.message : String(err);
-            this.store.setConnection("ERROR");
-            this.store.setError(msg);
             this.log(`Connection failed: ${(0, Redactor_1.redactSecrets)(msg)}`);
+            if (this.store.getState().connection !== "CONNECTED") {
+                this.store.setConnection("RECONNECTING");
+            }
             this.scheduleReconnect();
         }
     }
     disconnect() {
-        this.disposed = true;
         if (this.reconnectTimer) {
             clearTimeout(this.reconnectTimer);
             this.reconnectTimer = null;
@@ -111,8 +118,7 @@ class OpenCodeConnection {
                 const raw = JSON.parse(ev.data);
                 const normalized = (0, EventNormalizer_1.normalizeEvent)(raw, this.store.getState().activeSessionId);
                 if (normalized) {
-                    this.store.addEvent(normalized);
-                    this.handleEvent(normalized);
+                    this.batcher.push(normalized);
                     if (this.debug)
                         this.log(`[SSE] ${normalized.type}: ${normalized.title}`);
                 }
@@ -188,7 +194,11 @@ class OpenCodeConnection {
         this.store.setActiveSession(sessionId);
     }
     log(msg) { this.logFn(`[Observatory] ${msg}`); }
-    dispose() { this.disconnect(); }
+    dispose() {
+        this.disposed = true;
+        this.batcher.dispose();
+        this.disconnect();
+    }
 }
 exports.OpenCodeConnection = OpenCodeConnection;
 //# sourceMappingURL=OpenCodeConnection.js.map

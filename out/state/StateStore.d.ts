@@ -17,7 +17,10 @@ export declare class StateStore {
     removeSession(id: string): void;
     setActiveSession(id: string): void;
     addEvent(event: NormalizedAgentEvent): void;
+    flushEvents(): void;
+    addEventsBatch(events: NormalizedAgentEvent[]): void;
     clearTimeline(): void;
+    cleanup(maxAgeMs?: number): void;
     setToolRunning(tool: ToolExecution): void;
     setToolFinished(toolId: string, status: "success" | "error"): void;
     setFile(file: FileState): void;

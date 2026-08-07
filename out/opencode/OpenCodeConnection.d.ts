@@ -4,6 +4,7 @@ export declare class OpenCodeConnection {
     private eventSource;
     private store;
     private logFn;
+    private batcher;
     private reconnectTimer;
     private reconnectDelay;
     private maxReconnectDelay;

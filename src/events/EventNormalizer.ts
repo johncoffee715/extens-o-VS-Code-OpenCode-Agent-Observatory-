@@ -83,24 +83,29 @@ function titleFor(type: AgentEventType, props: Record<string, unknown>): string 
 }
 
 export function normalizeEvent(raw: RawEvent, sessionId?: string): NormalizedAgentEvent | null {
-  const mappedType = EVENT_MAP[raw.type]
-  if (!mappedType) return null
+  try {
+    if (!raw || typeof raw.type !== "string") return null
+    const mappedType = EVENT_MAP[raw.type]
+    if (!mappedType) return null
 
-  const props = raw.properties || {}
-  const timestamp = raw.timestamp || Date.now()
+    const props = (raw.properties && typeof raw.properties === "object") ? raw.properties : {}
+    const timestamp = typeof raw.timestamp === "number" ? raw.timestamp : Date.now()
 
-  return {
-    id: generateId(),
-    timestamp,
-    sessionId: raw.sessionID || sessionId,
-    type: mappedType,
-    source: "opencode",
-    severity: severityFor(mappedType),
-    title: titleFor(mappedType, props),
-    detail: typeof props.message === "string" ? props.message : undefined,
-    filePath: typeof props.path === "string" ? props.path : undefined,
-    toolName: typeof props.name === "string" ? props.name : undefined,
-    durationMs: typeof props.duration === "number" ? props.duration : undefined,
-    payload: props,
+    return {
+      id: generateId(),
+      timestamp,
+      sessionId: typeof raw.sessionID === "string" ? raw.sessionID : sessionId,
+      type: mappedType,
+      source: "opencode",
+      severity: severityFor(mappedType),
+      title: titleFor(mappedType, props),
+      detail: typeof props.message === "string" ? props.message : undefined,
+      filePath: typeof props.path === "string" ? props.path : undefined,
+      toolName: typeof props.name === "string" ? props.name : undefined,
+      durationMs: typeof props.duration === "number" ? props.duration : undefined,
+      payload: props,
+    }
+  } catch {
+    return null
   }
 }

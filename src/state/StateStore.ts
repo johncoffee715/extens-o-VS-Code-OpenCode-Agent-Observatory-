@@ -99,19 +99,45 @@ export class StateStore {
     this.notify()
   }
 
-  // Timeline
   addEvent(event: NormalizedAgentEvent): void {
     this.state.timeline.push(event)
     if (this.state.timeline.length > MAX_TIMELINE) {
       this.state.timeline = this.state.timeline.slice(-MAX_TIMELINE)
     }
     this.state.lastEventAt = event.timestamp
+  }
+
+  flushEvents(): void {
+    this.notify()
+  }
+
+  addEventsBatch(events: NormalizedAgentEvent[]): void {
+    for (const ev of events) {
+      this.state.timeline.push(ev)
+      this.state.lastEventAt = ev.timestamp
+    }
+    if (this.state.timeline.length > MAX_TIMELINE) {
+      this.state.timeline = this.state.timeline.slice(-MAX_TIMELINE)
+    }
     this.notify()
   }
 
   clearTimeline(): void {
     this.state.timeline = []
     this.notify()
+  }
+
+  cleanup(maxAgeMs: number = 300_000): void {
+    const cutoff = Date.now() - maxAgeMs
+    for (const [path, file] of this.state.files) {
+      if (file.changedAt < cutoff) this.state.files.delete(path)
+    }
+    for (const [path, diff] of this.state.diffs) {
+      if (diff.updatedAt < cutoff) this.state.diffs.delete(path)
+    }
+    this.state.permissions = this.state.permissions.filter(
+      (p) => p.requestedAt > cutoff || !p.resolved
+    )
   }
 
   // Tools
