@@ -1,0 +1,12 @@
+.vscode-test/**
+.gitignore
+test/**
+webview/node_modules/**
+webview/src/**
+webview/package.json
+webview/tsconfig.json
+node_modules/**
+src/**
+*.ts
+!out/**
+.vscode/**

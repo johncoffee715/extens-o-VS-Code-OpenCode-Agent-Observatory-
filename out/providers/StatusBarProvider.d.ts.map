@@ -1,0 +1,1 @@
+{"version":3,"file":"StatusBarProvider.d.ts","sourceRoot":"","sources":["../../src/providers/StatusBarProvider.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,MAAM,MAAM,QAAQ,CAAA;AAChC,OAAO,EAAE,UAAU,EAAE,MAAM,qBAAqB,CAAA;AAEhD,qBAAa,iBAAkB,YAAW,MAAM,CAAC,UAAU;IACzD,OAAO,CAAC,IAAI,CAAsB;IAClC,OAAO,CAAC,KAAK,CAAY;gBAEb,KAAK,EAAE,UAAU;IA+B7B,OAAO,IAAI,IAAI;CAIhB"}

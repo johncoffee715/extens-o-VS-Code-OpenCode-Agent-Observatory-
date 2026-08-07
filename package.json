@@ -1,0 +1,108 @@
+{
+  "name": "opencode-agent-observatory",
+  "displayName": "OpenCode Agent Observatory",
+  "description": "Real-time observability layer for OpenCode agent sessions inside VS Code",
+  "version": "0.1.0",
+  "publisher": "johncoffee715",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "opencode-observatory",
+          "title": "OpenCode Observatory",
+          "icon": "$(eye)"
+        }
+      ]
+    },
+    "views": {
+      "opencode-observatory": [
+        {
+          "type": "webview",
+          "id": "opencodeObservatory.main",
+          "name": "Agent Observatory"
+        }
+      ]
+    },
+    "commands": [
+      { "command": "opencodeObservatory.open", "title": "Open Observatory", "category": "OpenCode" },
+      { "command": "opencodeObservatory.connect", "title": "Connect", "category": "OpenCode" },
+      { "command": "opencodeObservatory.disconnect", "title": "Disconnect", "category": "OpenCode" },
+      { "command": "opencodeObservatory.reconnect", "title": "Reconnect", "category": "OpenCode" },
+      { "command": "opencodeObservatory.refresh", "title": "Refresh Session", "category": "OpenCode" },
+      { "command": "opencodeObservatory.selectSession", "title": "Select Session", "category": "OpenCode" },
+      { "command": "opencodeObservatory.abortSession", "title": "Abort Session", "category": "OpenCode" },
+      { "command": "opencodeObservatory.openDiff", "title": "Open Current Diff", "category": "OpenCode" },
+      { "command": "opencodeObservatory.clearTimeline", "title": "Clear Timeline", "category": "OpenCode" }
+    ],
+    "configuration": {
+      "title": "OpenCode Agent Observatory",
+      "properties": {
+        "opencodeObservatory.server.url": {
+          "type": "string",
+          "default": "http://127.0.0.1:4096",
+          "description": "OpenCode server URL"
+        },
+        "opencodeObservatory.autoConnect": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-connect on startup"
+        },
+        "opencodeObservatory.autoStartServer": {
+          "type": "boolean",
+          "default": false,
+          "description": "Auto-start OpenCode server"
+        },
+        "opencodeObservatory.maxTimelineEvents": {
+          "type": "number",
+          "default": 5000
+        },
+        "opencodeObservatory.focusChangedFile": {
+          "type": "boolean",
+          "default": false
+        },
+        "opencodeObservatory.showTimestamps": {
+          "type": "boolean",
+          "default": true
+        },
+        "opencodeObservatory.redactSensitiveData": {
+          "type": "boolean",
+          "default": true
+        },
+        "opencodeObservatory.debug": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src/",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.100.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "dependencies": {
+    "@opencode-ai/sdk": "^1.18.0"
+  }
+}

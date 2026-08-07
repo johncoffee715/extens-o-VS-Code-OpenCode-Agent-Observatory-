@@ -1,0 +1,1 @@
+{"version":3,"file":"registerCommands.d.ts","sourceRoot":"","sources":["../../src/commands/registerCommands.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,MAAM,MAAM,QAAQ,CAAA;AAChC,OAAO,EAAE,UAAU,EAAE,MAAM,qBAAqB,CAAA;AAChD,OAAO,EAAE,kBAAkB,EAAE,MAAM,gCAAgC,CAAA;AAEnE,wBAAgB,gBAAgB,CAC9B,OAAO,EAAE,MAAM,CAAC,gBAAgB,EAChC,KAAK,EAAE,UAAU,EACjB,UAAU,EAAE,kBAAkB,GAC7B,IAAI,CAoDN"}
